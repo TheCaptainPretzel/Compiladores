@@ -1,0 +1,28 @@
+_startwave
+
+_int idade = 18;
+_int limite;
+_bool permitido = _false;
+_float media = 0.0;
+
+_catch(limite);
+_splash("Limite informado: ", limite);
+
+_sailing(~permitido){
+    _istrue(idade ] limite){
+        _splash("Acesso liberado");
+        permitido = _true;
+        media = (idade + limite) / 2;
+    }
+    _isfalse{
+        _splash("Acesso negado: idade insuficiente");
+        idade = idade + 1.3;
+        _splash("Tentando com idade: ", idade);
+    }
+}
+
+
+_splash("Idade final: ", idade); 
+_splash("Media calculada: ", media);
+
+_endwave

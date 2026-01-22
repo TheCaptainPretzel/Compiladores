@@ -1,0 +1,83 @@
+ATRIBUICAO:
+  FIRST  = { id }
+  FOLLOW = { ; }
+
+BOOLEANO:
+  FIRST  = { _false, _true }
+  FOLLOW = { ), ; }
+
+CONDICAO:
+  FIRST  = { (, _false, _true, float, id, int, ~ }
+  FOLLOW = { ), ; }
+
+DECLARACAO:
+  FIRST  = { _bool, _float, _int }
+  FOLLOW = { ; }
+
+DECLARACAO_FOR:
+  FIRST  = { _bool, _float, _int }
+  FOLLOW = { ; }
+
+ENTRADA_SAIDA:
+  FIRST  = { _catch, _splash }
+  FOLLOW = { ; }
+
+ESTRUTURA_DECISAO:
+  FIRST  = { _istrue }
+  FOLLOW = { _bool, _catch, _endwave, _float, _int, _istrue, _sailing, _splash, _tide, id, } }
+
+ESTRUTURA_REPETICAO:
+  FIRST  = { _sailing, _tide }
+  FOLLOW = { _bool, _catch, _endwave, _float, _int, _istrue, _sailing, _splash, _tide, id, } }
+
+EXPRESSAO:
+  FIRST  = { (, float, id, int }
+  FOLLOW = { !, ), +, ,, -, ;, <, >, ?, @, [, ], |, ~ }
+
+FATOR:
+  FIRST  = { (, float, id, int }
+  FOLLOW = { !, ), *, +, ,, -, /, ;, <, >, ?, @, [, ], |, ~ }
+
+INCREMENTO:
+  FIRST  = { id }
+  FOLLOW = { ) }
+
+INSTRUCAO:
+  FIRST  = { _bool, _catch, _float, _int, _istrue, _sailing, _splash, _tide, id }
+  FOLLOW = { _bool, _catch, _endwave, _float, _int, _istrue, _sailing, _splash, _tide, id, } }
+
+LISTA_INSTRUCOES:
+  FIRST  = { _bool, _catch, _float, _int, _istrue, _sailing, _splash, _tide, id }
+  FOLLOW = { _endwave, } }
+
+LISTA_NAO_VAZIA:
+  FIRST  = { _bool, _catch, _float, _int, _istrue, _sailing, _splash, _tide, id }
+  FOLLOW = { _bool, _catch, _endwave, _float, _int, _istrue, _sailing, _splash, _tide, id, } }
+
+LISTA_PARAMETROS:
+  FIRST  = { (, float, id, int, str }
+  FOLLOW = { ) }
+
+NUMERO:
+  FIRST  = { float, int }
+  FOLLOW = { !, ), *, +, ,, -, /, ;, <, >, ?, @, [, ], |, ~ }
+
+PARAMETRO:
+  FIRST  = { (, float, id, int, str }
+  FOLLOW = { ), , }
+
+PROGRAMA:
+  FIRST  = { _startwave }
+  FOLLOW = { $ }
+
+PROGRAMA':
+  FIRST  = { _startwave }
+  FOLLOW = { $ }
+
+TERMO:
+  FIRST  = { (, float, id, int }
+  FOLLOW = { !, ), *, +, ,, -, /, ;, <, >, ?, @, [, ], |, ~ }
+
+TIPO:
+  FIRST  = { _bool, _float, _int }
+  FOLLOW = { id }
