@@ -11,5 +11,5 @@ def main():
 
     analisar(tokens, tabela, gramatica, semantico)
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
