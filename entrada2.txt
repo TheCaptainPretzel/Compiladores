@@ -1,0 +1,32 @@
+_startwave
+
+_int i = 0;
+_int j = 0;
+_int limiteExterno = 3;
+_int limiteInterno = 2;
+
+_float soma = 0.0;
+_bool ativo = _false;
+
+_sailing(~ativo){
+
+    _sailing(i ] limiteExterno){
+
+        _sailing(j ] limiteInterno){
+            _splash("i = ", i, " j = ", j);
+            soma = soma + 1.0;
+            j = j + 1;
+	    
+        }
+
+        j = 0;
+        i = i + 1;
+    }
+
+    ativo = _true;
+}
+
+_splash("Soma final: ", soma);
+_splash("i final: ", i);
+
+_endwave

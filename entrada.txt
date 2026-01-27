@@ -5,6 +5,7 @@ _int limite;
 _bool permitido = _false;
 _float media = 0.0;
 
+
 _catch(limite);
 _splash("Limite informado: ", limite);
 

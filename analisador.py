@@ -21,6 +21,7 @@ class AnalisadorSemantico:
                 tipos_compativeis(tipo, tipo_expr)
            
 
+
             return None
         elif lhs == 'TIPO':
             token = valores[0]
@@ -29,7 +30,7 @@ class AnalisadorSemantico:
                 return INT
             elif token == '_float':
                 return FLOAT
-            elif token == '_bool':
+            else:
                 return BOOL
         elif lhs == 'ATRIBUICAO':
             nome = valores[0]
@@ -65,19 +66,58 @@ class AnalisadorSemantico:
             elif token == 'float':
                 return FLOAT
         elif lhs == 'FATOR':
-            # FATOR -> id | int | float | ( EXP_ARIT )
+            valor = valores[0]
+
+            # FATOR -> id
+            '''if isinstance(valor, str):
+                simbolo = self.tabela.lookup(valor)
+                if not simbolo:
+                    raise Exception(f"Variável '{valor}' não declarada")
+                return simbolo.type
+
+            # FATOR -> numero | booleano | (expressao)'''
+            return valor
+        elif lhs == 'EXPRESSAO' and rhs == 'FATOR':
             return valores[0]
-        
+        elif lhs == 'TERMO' and rhs == '( EXPRESSAO )':
+            return valores[1]   # EXPRESSAO
+        elif lhs == 'FATOR' and rhs == 'TERMO':
+            return valores[0]
         elif lhs == 'TERMO':
             valor = valores[0]
 
-            if isinstance(valor, str):  # é um identificador
+            if isinstance(valor, str) and self.tabela.lookup(valor):
                 simbolo = self.tabela.lookup(valor)
                 if not simbolo:
                     raise Exception(f"Variável '{valor}' não declarada")
                 return simbolo.type
 
             return valor
+        elif lhs == 'BOOLEANO':
+            #token = valores[0]
+            #if token == '_true' or token == '_false':
+            return BOOL
+        elif lhs == 'CONDICAO':
+           
+            # CONDICAO -> BOOLEANO
+            if len(valores) == 1:
+                if valores[0] != BOOL:
+                    raise Exception("Condição inválida")
+                return BOOL
+
+            # CONDICAO -> ~ EXPRESSAO
+            if len(valores) == 2:
+                if valores[1] != BOOL:
+                    raise Exception("Operador '~' exige booleano")
+                return BOOL
+
+            # CONDICAO -> EXPRESSAO op EXPRESSAO
+            if len(valores) == 3:
+                t1 = valores[0]
+                t2 = valores[2]
+                tipos_compativeis(t1, t2)
+                return BOOL
+      
         else:
             if valores:
                 return valores[0]

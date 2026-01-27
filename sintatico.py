@@ -1,6 +1,7 @@
 import pandas as pd
 import webbrowser
 import os
+from semantico.tipos import *
 
 # --- ARQUIVOS DE ENTRADA ---
 ARQUIVO_TABELA_SLR = 'tabela.xlsx' 
@@ -105,8 +106,13 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
             if token_atual == 'id':
                 pilha_semantica.append(lexema_atual)
 
-            elif token_atual in ('int', 'float', 'str'):
+            elif token_atual in ('_int', '_float', '_str'):
                 pilha_semantica.append(lexema_atual)
+            elif token_atual in ('int', 'float'):
+                pilha_semantica.append(token_atual)
+            
+            elif token_atual in ('_true', '_false'):
+                pilha_semantica.append(BOOL)
 
             else:
                 pilha_semantica.append(None)
@@ -193,8 +199,8 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
             historico_passos.append(passo_atual)
             break
 
-        print(f"  Pilha após operação: {pilha}")
-        print(f"  Entrada restante: {entrada}")
+        #print(f"  Pilha após operação: {pilha}")
+        #print(f"  Entrada restante: {entrada}")
         print("-" * 40)
 
     tabela_final = pd.DataFrame(historico_passos)
