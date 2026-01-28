@@ -2,6 +2,7 @@ import pandas as pd
 import webbrowser
 import os
 from semantico.tipos import *
+from semantico.ast import *
 
 # --- ARQUIVOS DE ENTRADA ---
 ARQUIVO_TABELA_SLR = 'tabela.xlsx' 
@@ -58,7 +59,7 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
 
     passos = 0
     LIMITE_PASSOS = 400
-
+    ast_final = None
     while entrada and (entrada[0][0] != '$' or len(pilha) > 1):
         passos += 1
         if passos >= LIMITE_PASSOS:
@@ -102,8 +103,8 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
             pilha.append(token_atual)
             pilha.append(novo_estado)
             valores.append(lexema_atual)
-
-            if token_atual == 'id':
+            #versao antiga sem ast
+            '''if token_atual == 'id':
                 pilha_semantica.append(lexema_atual)
 
             elif token_atual in ('_int', '_float', '_str'):
@@ -112,11 +113,39 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
                 pilha_semantica.append(token_atual)
             
             elif token_atual in ('_true', '_false'):
-                pilha_semantica.append(BOOL)
-
+                pilha_semantica.append(BOOL)'''
+            if token_atual == 'id':
+                pilha_semantica.append(lexema_atual)  # ASTNode para variável
+            elif token_atual in ('_int', '_float', '_bool'):
+                pilha_semantica.append({'_int': INT, '_float': FLOAT, '_bool': BOOL}[token_atual]) # tipo declarado
+            elif token_atual == 'int':
+                pilha_semantica.append(Num(int(lexema_atual), INT))
+            elif token_atual == 'float':
+                pilha_semantica.append(Num(float(lexema_atual), FLOAT))
+            elif token_atual in ('_true', '_false'):
+                pilha_semantica.append(Bool(token_atual == '_true'))
             else:
                 pilha_semantica.append(None)
+            #essa versao ta quebrada
+            '''if token_atual == 'id':
+    # guarda o nome do identificador
+                pilha_semantica.append(lexema_atual)
+
+            elif token_atual in ('_int', '_float', '_str'):
+                # para literais, guarda o valor real
+                pilha_semantica.append(lexema_atual)
+
+            elif token_atual in ('int', 'float', '_bool'):
+                # para tipos, guarda o próprio token (_int/_float/_bool)
+                pilha_semantica.append(token_atual)
+
+            elif token_atual in ('_true', '_false'):
+                # para booleanos, guarda um objeto literal BoolLiteral
+                pilha_semantica.append(lexema_atual == '_true')
+            else:
+                pilha_semantica.append(None)'''
             entrada.pop(0)
+            
 
         elif str(acao).startswith('R'):
             print(f"  → REDUÇÃO pela regra {acao[1:]}")
@@ -149,10 +178,11 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
                 lado_direito,
                 valores_reducao
             )
-
+          
+          
             # empilha resultado semântico
             pilha_semantica.append(resultado)
-
+            ast_final = resultado
             # =========================
             # REDUÇÃO SINTÁTICA
             # =========================
@@ -197,11 +227,13 @@ def analisar(tokens_entrada, tabela_slr, gramatica, semantico):
         elif acao == 'acc':
             print("  → ACEITAÇÃO!")
             historico_passos.append(passo_atual)
-            break
+            return ast_final
+            
 
         #print(f"  Pilha após operação: {pilha}")
         #print(f"  Entrada restante: {entrada}")
         print("-" * 40)
+        
 
     tabela_final = pd.DataFrame(historico_passos)
     html_tabela = tabela_final.to_html(index=False, justify='left', border=1)
